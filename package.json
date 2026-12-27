@@ -1,0 +1,11 @@
+{
+  "name": "math-lab-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run build && node --test",
+    "dev": "npm run build && python3 -m http.server 4178 --bind 127.0.0.1 --directory dist",
+    "build": "node scripts/build.mjs",
+    "check": "npm test"
+  }
+}

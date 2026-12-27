@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>数学实验室 · Luhui Dev</title>
+    <meta
+      name="description"
+      content="按知识点和公式检索数学视频，拖动图形看变化，展开讲义跟着推导。"
+    />
+    <link rel="stylesheet" href="style.css?v=5" />
+    <script type="module" src="analytics.js"></script>
+    <script type="module" src="app.js?v=5"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" data-analytics-event="home" href="./" aria-label="数学实验室首页">
+        <svg
+          viewBox="-26 -22 52 44"
+          width="49"
+          aria-hidden="true"
+          stroke="currentColor"
+          stroke-width="1.75"
+          fill="none"
+        >
+          <ellipse rx="24" ry="9" />
+          <ellipse rx="24" ry="9" transform="rotate(45)" />
+          <ellipse rx="24" ry="9" transform="rotate(-45)" />
+          <circle r="3" fill="currentColor" />
+        </svg>
+        Math Lab</a
+      >
+      <label
+        ><svg
+          viewBox="0 0 24 24"
+          width="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" />
+        </svg>
+        <input
+          type="search"
+          aria-label="搜索作品"
+          placeholder="搜索标题、知识点或公式"
+        /><kbd>/</kbd></label
+      >
+      <a class="blog" data-analytics-event="visit_blog" href="https://luhuidev.com/zh-cn">Luhui Dev ↗</a>
+    </header>
+    <main>
+      <section class="cover">
+        <img
+          src="wave.webp"
+          width="2172"
+          height="724"
+          fetchpriority="high"
+          alt="朱红日轮前起伏的蓝色正弦线网"
+        />
+        <img
+          src="arc.webp"
+          width="2172"
+          height="724"
+          alt="一颗蓝色球体悬在朱红色抛物线之间"
+        />
+        <div class="title">
+          <div class="edition">数学可视化<span></span>线上展览</div>
+          <h1>数学实验室</h1>
+          <div class="plate">
+            <button aria-label="切换插画" title="切换插画">
+              <span id="caption">Fig. 01　波与相位</span
+              ><span aria-hidden="true">⟶</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="tools">
+        <nav aria-label="知识点"></nav>
+        <button id="sort" data-analytics-event="sort">最新发布 ↓</button>
+      </div>
+      <div id="count" role="status">加载中…</div>
+      <div id="grid"></div>
+      <button id="more" data-analytics-event="show_more" hidden>查看更多 ↓</button>
+    </main>
+    <template id="card">
+      <article>
+        <div class="player">
+          <iframe
+            loading="lazy"
+            allow="fullscreen; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="info">
+          <div class="meta"><em></em><time></time></div>
+          <h2></h2>
+          <div class="tags"></div>
+          <div class="sections">
+            <button class="experiment" data-analytics-event="open_experiment" aria-haspopup="dialog">
+              互动实验<span aria-hidden="true">→</span>
+            </button>
+            <details class="notes">
+              <summary data-analytics-event="toggle_notes">内容要点</summary>
+              <ol></ol>
+            </details>
+            <a class="video" data-analytics-event="watch_douyin" target="_blank" rel="noopener noreferrer">
+              完整视频<span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </template>
+    <dialog aria-labelledby="lab-title">
+      <form method="dialog">
+        <em>互动实验</em>
+        <button aria-label="关闭实验" autofocus>×</button>
+      </form>
+      <h2 id="lab-title"></h2>
+      <div class="diagram"></div>
+      <div class="values"></div>
+      <p></p>
+    </dialog>
+    <footer><i>Math Lab</i><a href="#">回到顶部 ↑</a></footer>
+  </body>
+</html>

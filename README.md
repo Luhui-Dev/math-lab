@@ -1,0 +1,21 @@
+# 数学实验室
+
+独立静态站，使用 Node.js 22，无需安装依赖。在仓库根目录执行 `npm run check` 构建并测试，`npm run dev` 使用 Python 3 在 http://127.0.0.1:4178/ 预览。修改源文件后重新执行 `npm run build` 并刷新。只发布 dist。
+
+## 更新作品
+
+编辑 public/videos.json。vid 是 19 位抖音作品编号字符串，同时作为永久链接的标识。date 填 YYYY-MM-DD，title 为标题，tags 只放专题和题型，aliases 存储具体术语和常见搜索词。notes 为段落数组，sections 可添加含 title 和 lines 的折叠区。art 支持 helix 和 parabola，其他类型先省略。作品图形是教学示意。首页标题链接到独立作品页，完整视频打开抖音。
+
+## 独立发布
+
+推送 main 触发本仓库的 GitHub Pages 工作流。工作流从 Pages 配置读取 SITE_URL，同时支持主域下 /math-lab-site/ 和独立域名 https://mathlab.luhuidev.com 。本地默认模拟独立域名的根路径。
+
+首页与作品页都包含静态链接、canonical、Open Graph 和 JSON-LD。每次构建都按作品数据重新生成 sitemap.xml 和 robots.txt。子路径部署时，爬虫读取域名根目录 robots.txt，应在 Search Console 单独提交 https://luhuidev.com/math-lab-site/sitemap.xml 。
+
+切换独立域名时，在 Pages 设置添加 mathlab.luhuidev.com，在 Cloudflare DNS 设置 mathlab 的 CNAME 指向 luhui-dev.github.io，先仅 DNS 解析。证书生效后启用 HTTPS 并重新运行工作流。核对域名根目录 robots.txt 和 sitemap.xml，提交新站点地图，检查主站导航。
+
+## 统计
+
+与 Luhui Dev 共用 NEXT_PUBLIC_GTM_ID 和 NEXT_PUBLIC_APP_ENV 两个仓库变量。只有构建时配置的生产地址加载 GTM。预览只输出 [analytics:dev]。通过 dataLayer 发送 page_view 和 select_content，并在 Clarity 已加载时发送 cta_click。自定义页面事件移除搜索词 q。作品交互携带 content_id，名称包括 work_detail、open_experiment、toggle_notes、watch_douyin。抖音 iframe 内的播放动作不计为站内点击。
+
+发布后用 GTM 预览、GA4 DebugView 和 Clarity 核对容器触发范围及去重。统计服务的后台接收情况不能由本地单元测试确认。
