@@ -3,7 +3,7 @@ import { videoUrl } from "../public/search.js";
 
 const base = (process.env.SITE_URL || "https://mathlab.luhuidev.com").replace(/\/+$/, "").replace(/^http:/, "https:");
 const prefix = new URL(base).pathname.replace(/\/$/, "");
-if (!["https://mathlab.luhuidev.com","https://luhuidev.com/math-lab-site","https://luhui-dev.github.io/math-lab-site"].includes(base))
+if (!["https://mathlab.luhuidev.com","https://luhuidev.com/math-lab","https://luhui-dev.github.io/math-lab"].includes(base))
   throw new Error("Unexpected deployment URL: " + base);
 const env = process.env.NEXT_PUBLIC_APP_ENV || "production";
 const gtm = process.env.NEXT_PUBLIC_GTM_ID || "GTM-NNJP6S5J";

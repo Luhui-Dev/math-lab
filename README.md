@@ -8,9 +8,9 @@
 
 ## 独立发布
 
-推送 main 触发本仓库的 GitHub Pages 工作流。工作流从 Pages 配置读取 SITE_URL，同时支持主域下 /math-lab-site/ 和独立域名 https://mathlab.luhuidev.com 。本地默认模拟独立域名的根路径。
+推送 main 触发本仓库的 GitHub Pages 工作流。工作流从 Pages 配置读取 SITE_URL，同时支持主域下 /math-lab/ 和独立域名 https://mathlab.luhuidev.com 。本地默认模拟独立域名的根路径。
 
-首页与作品页都包含静态链接、canonical、Open Graph 和 JSON-LD。每次构建都按作品数据重新生成 sitemap.xml 和 robots.txt。子路径部署时，爬虫读取域名根目录 robots.txt，应在 Search Console 单独提交 https://luhuidev.com/math-lab-site/sitemap.xml 。
+首页与作品页都包含静态链接、canonical、Open Graph 和 JSON-LD。每次构建都按作品数据重新生成 sitemap.xml 和 robots.txt。子路径部署时，爬虫读取域名根目录 robots.txt，应在 Search Console 单独提交 https://luhuidev.com/math-lab/sitemap.xml 。
 
 切换独立域名时，在 Pages 设置添加 mathlab.luhuidev.com，在 Cloudflare DNS 设置 mathlab 的 CNAME 指向 luhui-dev.github.io，先仅 DNS 解析。证书生效后启用 HTTPS 并重新运行工作流。核对域名根目录 robots.txt 和 sitemap.xml，提交新站点地图，检查主站导航。
 
