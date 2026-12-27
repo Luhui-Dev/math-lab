@@ -104,7 +104,7 @@ kbd {
   transition: opacity 0.65s;
 }
 .cover img + img,
-.cover.arc img:first-child {
+.cover.arc img:first-of-type {
   opacity: 0;
 }
 .cover.arc img + img {
@@ -515,3 +515,99 @@ footer a {
 .work-page .sections { margin-bottom: 32px; }
 .work-page ol { padding-left: 1.6em; }
 .work-page .meta { margin-top: 24px; }
+
+.cover canvas {
+  max-width: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity .55s;
+  pointer-events: none;
+}
+.cover.live canvas { opacity: 1; }
+@media (max-width: 740px) {
+  .cover.live img { visibility: hidden; transition: visibility 0s .55s; }
+  .cover canvas {
+    top: auto;
+    height: 60%;
+    mask-image: linear-gradient(transparent, black 9%);
+  }
+}
+.plate {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 22px);
+}
+.plate .motion[hidden] { display: none; }
+.plate .motion {
+  width: 30px;
+  height: 30px;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid #1538ab55;
+}
+.motion:hover { border-color: currentColor; }
+.motion::before {
+  content: "";
+  height: 10px;
+  width: 3px;
+  border-inline: 2px solid;
+}
+.motion.paused::before {
+  height: 0;
+  width: 0;
+  margin-left: 2px;
+  border: 5px solid transparent;
+  border-left: 8px solid currentColor;
+  border-right: 0;
+}
+@media (max-width: 740px) {
+  .plate { height: 24px; }
+  .plate .motion { width: 24px; height: 24px; }
+}
+
+.player .preview {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  color: #fffaf0;
+  background: linear-gradient(155deg, #312469, #091a34);
+  container-type: inline-size;
+}
+.preview.quadratic {
+  background: linear-gradient(155deg, #084355, #122734);
+}
+.preview img {
+  width: 100%;
+  height: auto;
+  transform: scale(1.14);
+}
+.preview .topic {
+  font: 600 7cqw var(--serif);
+  letter-spacing: .08em;
+}
+.preview .play {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  font-size: clamp(13px, 6cqw, 17px);
+  border: 1px solid #ffffff80;
+  border-radius: 2em;
+  padding: .55em 1.1em;
+}
+.preview .play::before {
+  content: "";
+  border: .43em solid transparent;
+  border-left: .68em solid currentColor;
+  border-right: 0;
+}
+.preview:hover .play, .preview:focus-visible .play {
+  background: var(--paper);
+  color: var(--blue);
+}
+.preview .duration { font: 13px monospace; }

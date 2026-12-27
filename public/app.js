@@ -1,14 +1,16 @@
+import { enhanceCover } from "./cover.js?v=7";
 import { openLab } from "./lab.js";
-let plate = 0;
+let plate = 0, scene;
 function showPlate(n) {
   plate = n;
+  scene?.select(n);
   document.querySelector(".cover").classList.toggle("arc", n === 1);
   document.querySelector("#caption").textContent = n
     ? "Fig. 02　抛物线与动点"
     : "Fig. 01　波与相位";
 }
 document.querySelector(".plate button").onclick = () => showPlate(1 - plate);
-import { search, videoUrl } from "./search.js";
+import { search, videoUrl } from "./search.js?v=7";
 const $ = (s) => document.querySelector(s);
 const input = $("input"),
   grid = $("#grid"),
@@ -29,10 +31,22 @@ const sizes = new ResizeObserver((entries) => {
 function card(item, number) {
   const el = $("#card").content.firstElementChild.cloneNode(true);
   el.dataset.vid = item.vid;
-  const frame = el.querySelector("iframe");
-  sizes.observe(frame.parentElement);
-  frame.title = item.title;
-  frame.src = videoUrl(item.vid);
+  const preview = el.querySelector(".preview");
+  const parabola = item.art === "parabola";
+  preview.classList.toggle("quadratic", parabola);
+  preview.querySelector("img").src = parabola ? "parabola.svg" : "helix.svg";
+  preview.querySelector(".topic").textContent = item.tags.join(" / ");
+  preview.querySelector(".duration").textContent = item.duration ?? "";
+  preview.setAttribute("aria-label", "播放视频：" + item.title);
+  preview.onclick = () => {
+    const frame = document.createElement("iframe");
+    frame.title = item.title;
+    frame.allow = "autoplay; fullscreen; picture-in-picture";
+    frame.src = videoUrl(item.vid, true);
+    preview.replaceWith(frame);
+    sizes.observe(frame.parentElement);
+    frame.focus();
+  };
   el.querySelector(".video").href = "https://www.douyin.com/video/" + item.vid;
   el.querySelector("em").textContent =
     "Nº " + String(number + 1).padStart(2, "0");
@@ -142,3 +156,7 @@ fetch("./videos.json", { cache: "no-cache" })
   .catch(() => {
     $("#count").textContent = "作品加载失败，请刷新页面重试。";
   });
+
+enhanceCover(document.querySelector(".cover"), () => plate).then(value => {
+  scene = value;
+});

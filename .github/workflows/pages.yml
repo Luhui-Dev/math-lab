@@ -23,6 +23,7 @@ jobs:
           node-version: 22
       - id: pages
         uses: actions/configure-pages@v5
+      - run: npm ci
       - name: Build and test
         run: npm run check
         env:

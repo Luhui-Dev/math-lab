@@ -1,3 +1,4 @@
+import { buildSync } from "esbuild";
 import { cpSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { videoUrl } from "../public/search.js";
 
@@ -49,9 +50,10 @@ function head(route, title, description, image, schema) {
 <meta property="og:image" content="${base + image}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(data).replaceAll("<","\\u003c")}</script>
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=7">
 <script type="module" src="/analytics.js"></script>
-<script type="module" src="/${route === "/" ? "app" : "work"}.js?v=5"></script>
+<script type="module" src="/${route === "/" ? "app" : "work"}.js?v=7"></script>
 </head>`;
 }
 const catalog = items.map(item => "<li>" + link(item) + "</li>").join("");
@@ -95,3 +97,12 @@ write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 write("404.html", '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="robots" content="noindex"><title>找不到作品</title><a href="/">返回数学实验室</a></html>');
 write(".nojekyll","");
 console.log("Built",urls.length,"canonical pages");
+
+buildSync({
+  entryPoints: ["scene.js"],
+  outfile: "dist/scene.js",
+  format: "esm",
+  bundle: true,
+  minify: true,
+});
+cpSync("node_modules/three/LICENSE", "dist/three-LICENSE.txt");

@@ -25,7 +25,7 @@ export function search(items, query, tag, oldest) {
     })
     .sort((a, b) => (oldest ? 1 : -1) * a.date.localeCompare(b.date));
 }
-export function videoUrl(vid) {
+export function videoUrl(vid, autoplay = false) {
   if (!/^\d{19}$/.test(vid)) throw Error("无效作品编号");
-  return "https://open.douyin.com/player/video?vid=" + vid + "&autoplay=0";
+  return "https://open.douyin.com/player/video?vid=" + vid + "&autoplay=" + (autoplay ? "1" : "0");
 }

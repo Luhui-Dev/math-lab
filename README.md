@@ -1,6 +1,6 @@
 # 数学实验室
 
-独立静态站，使用 Node.js 22，无需安装依赖。在仓库根目录执行 `npm run check` 构建并测试，`npm run dev` 使用 Python 3 在 http://127.0.0.1:4178/ 预览。修改源文件后重新执行 `npm run build` 并刷新。只发布 dist。
+独立静态站，使用 Node.js 22，首次运行请执行 `npm ci` 安装构建依赖。在仓库根目录执行 `npm run check` 构建并测试，`npm run dev` 使用 Python 3 在 http://127.0.0.1:4178/ 预览。修改源文件后重新执行 `npm run build` 并刷新。只发布 dist。
 
 ## 更新作品
 
@@ -19,3 +19,25 @@
 与 Luhui Dev 共用 NEXT_PUBLIC_GTM_ID 和 NEXT_PUBLIC_APP_ENV 两个仓库变量。只有构建时配置的生产地址加载 GTM。预览只输出 [analytics:dev]。通过 dataLayer 发送 page_view 和 select_content，并在 Clarity 已加载时发送 cta_click。自定义页面事件移除搜索词 q。作品交互携带 content_id，名称包括 work_detail、open_experiment、toggle_notes、watch_douyin。抖音 iframe 内的播放动作不计为站内点击。
 
 发布后用 GTM 预览、GA4 DebugView 和 Clarity 核对容器触发范围及去重。统计服务的后台接收情况不能由本地单元测试确认。
+
+## 首页三维插画
+
+`scene.js` 在构建时打包到 dist，浏览器在首图解码后按需加载。首页使用 phase.webp 和 point.webp 作为静态首帧，作品页继续使用原插画。调整场景后，可在本地预览页控制台运行以下代码，按顺序导出两幅 1800 × 600 的 WebP 到下载目录，检查后更新 public。
+
+```js
+const { createScene } = await import("./scene.js");
+const canvas = document.createElement("canvas");
+canvas.style.cssText = "width:1800px;max-width:none;position:fixed;left:-2000px";
+document.body.append(canvas);
+const art = createScene(canvas, 0);
+for (const [i, name] of ["phase.webp", "point.webp"].entries()) {
+  art.select(i);
+  art.draw(0);
+  const link = document.createElement("a");
+  link.download = name;
+  link.href = canvas.toDataURL("image/webp", .84);
+  link.click();
+}
+art.dispose();
+canvas.remove();
+```

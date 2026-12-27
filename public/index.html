@@ -8,9 +8,10 @@
       name="description"
       content="按知识点和公式检索数学视频，拖动图形看变化，展开讲义跟着推导。"
     />
-    <link rel="stylesheet" href="style.css?v=5" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css?v=7" />
     <script type="module" src="analytics.js"></script>
-    <script type="module" src="app.js?v=5"></script>
+    <script type="module" src="app.js?v=7"></script>
   </head>
   <body>
     <header>
@@ -51,18 +52,20 @@
     </header>
     <main>
       <section class="cover">
+        <canvas aria-hidden="true"></canvas>
         <img
-          src="wave.webp"
-          width="2172"
-          height="724"
+          src="phase.webp"
+          width="1800"
+          height="600"
           fetchpriority="high"
           alt="朱红日轮前起伏的蓝色正弦线网"
         />
         <img
-          src="arc.webp"
-          width="2172"
-          height="724"
-          alt="一颗蓝色球体悬在朱红色抛物线之间"
+          src="point.webp"
+          fetchpriority="low"
+          width="1800"
+          height="600"
+          alt="蓝色球体沿朱红色抛物面运动"
         />
         <div class="title">
           <div class="edition">数学可视化<span></span>线上展览</div>
@@ -72,6 +75,7 @@
               <span id="caption">Fig. 01　波与相位</span
               ><span aria-hidden="true">⟶</span>
             </button>
+            <button class="motion" hidden aria-label="暂停动画"></button>
           </div>
         </div>
       </section>
@@ -86,11 +90,12 @@
     <template id="card">
       <article>
         <div class="player">
-          <iframe
-            loading="lazy"
-            allow="fullscreen; picture-in-picture"
-            allowfullscreen
-          ></iframe>
+          <button class="preview">
+            <span class="topic"></span>
+            <img alt="" width="600" height="300" />
+            <span class="play">播放视频</span>
+            <span class="duration"></span>
+          </button>
         </div>
         <div class="info">
           <div class="meta"><em></em><time></time></div>
