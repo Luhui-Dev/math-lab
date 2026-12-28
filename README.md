@@ -4,7 +4,7 @@
 
 ## 更新作品
 
-编辑 public/videos.json。vid 是 19 位抖音作品编号字符串，同时作为永久链接的标识。date 填 YYYY-MM-DD，title 为标题，tags 只放专题和题型，aliases 存储具体术语和常见搜索词。notes 为段落数组，sections 可添加含 title 和 lines 的折叠区。art 支持 helix 和 parabola，其他类型先省略。首页作品卡片直接内嵌抖音播放器，默认不自动播放。首页和作品页在新标签页打开 art 对应的 public/experiments/ 下的同名 HTML。helix 自带图片和音乐，parabola 需要联网加载大角 Algeo SDK，部署时需确认应用授权域名。首页标题链接到独立作品页，完整视频打开抖音。
+编辑 public/videos.json。vid 是 19 位抖音作品编号字符串，同时作为永久链接的标识。date 填 YYYY-MM-DD，title 为标题，tags 只放专题和题型，aliases 存储具体术语和常见搜索词。notes 为段落数组，sections 可添加含 title 和 lines 的折叠区。art 填实验 HTML 的文件名（不含扩展名，仅小写字母、数字及连字符），无实验时省略。首页作品卡片直接内嵌抖音播放器，默认不自动播放。跨域播放器未提供播放通知和暂停接口，桌面按焦点切换，触屏先点「切换到此视频」再播放。切换会重建上一播放器，进度重置。首页和作品页在新标签页打开 art 对应的 public/experiments/ 下的同名 HTML。helix 自带图片和音乐，parabola 和 eg-minimum 需要联网加载大角 Algeo SDK，部署时需确认应用授权域名。首页标题链接到独立作品页，完整视频打开抖音。
 
 ## 独立发布
 

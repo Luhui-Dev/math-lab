@@ -1,5 +1,5 @@
 import { buildSync } from "esbuild";
-import { cpSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { videoUrl } from "../public/search.js";
 
 const base = (process.env.SITE_URL || "https://mathlab.luhuidev.com").replace(/\/+$/, "").replace(/^http:/, "https:");
@@ -19,7 +19,11 @@ const path = item => "/works/" + item.vid + "/";
 const link = item => '<a data-analytics-event="work_detail" href="' + path(item) + '">' + esc(item.title) + '</a>';
 const urls = ["/", ...items.map(path)];
 if (!items.length || new Set(urls).size !== urls.length) throw new Error("Invalid catalog");
-items.forEach(item => videoUrl(item.vid));
+for (const item of items) {
+  videoUrl(item.vid);
+  if (item.art && (!/^[a-z0-9-]+$/.test(item.art) || !existsSync(`public/experiments/${item.art}.html`)))
+    throw new Error("Invalid or missing experiment: " + item.art);
+}
 rmSync("dist", { recursive: true, force: true });
 cpSync("public", "dist", { recursive: true });
 function write(file, text) {
@@ -50,14 +54,14 @@ function head(route, title, description, image, schema) {
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(data).replaceAll("<","\\u003c")}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=10">
+<link rel="stylesheet" href="/style.css?v=12">
 <script type="module" src="/analytics.js"></script>
-${route === "/" ? '<script type="module" src="/app.js?v=10"></script>' : ""}
+${route === "/" ? '<script type="module" src="/app.js?v=12"></script>' : ""}
 </head>`;
 }
 const catalog = items.map(item => "<li>" + link(item) + "</li>").join("");
 write("index.html", head("/", "数学实验室｜互动数学实验与视频讲解 · Luhui Dev",
-  "旋转螺旋线观察正弦和余弦的投影，逐步推导二次函数动点最值，按知识点或公式检索数学实验、图文要点与视频讲解。", "/wave.webp",
+  "从 30° 圆周角探索线段最短问题，旋转螺旋线观察正弦和余弦的投影，逐步推导二次函数动点最值，按知识点或公式检索数学实验、图文要点与视频讲解。", "/wave.webp",
   { "@type":"CollectionPage", mainEntity:{ "@type":"ItemList",
     itemListElement:items.map((item,i)=>({ "@type":"ListItem",position:i+1,name:item.title,url:base+path(item) })) } })
   + template.slice(template.indexOf("<body>")).replace('<div id="grid"></div>',
@@ -66,7 +70,7 @@ for (const item of items) {
   const route = path(item);
   mkdirSync("dist" + route, {recursive:true});
   const notes = item.notes || [];
-  const image = item.art === "parabola" ? "/arc.webp" : "/wave.webp";
+  const image = ({ "eg-minimum": "/eg-minimum.svg", parabola: "/arc.webp" })[item.art] || "/wave.webp";
   const description = notes.slice(0,2).join("") || item.title + " · " + item.tags.join("、");
   const page = head(route, item.title + "｜数学实验室", description, image, {
     "@type":"LearningResource", datePublished:item.date, keywords:item.tags,
@@ -80,7 +84,7 @@ for (const item of items) {
   <h1>${esc(item.title)}</h1>
   <img src="${image}" alt="" width="2172" height="724" style="height:auto">
   <div class="sections">
-    ${["helix","parabola"].includes(item.art) ? `<a class="experiment" href="/experiments/${item.art}.html" data-analytics-event="open_experiment" target="_blank" rel="noopener noreferrer">互动实验<span aria-hidden="true">↗</span></a>` : ""}
+    ${item.art ? `<a class="experiment" href="/experiments/${item.art}.html" data-analytics-event="open_experiment" target="_blank" rel="noopener noreferrer">互动实验<span aria-hidden="true">↗</span></a>` : ""}
     <a class="video" data-analytics-event="watch_douyin" href="https://www.douyin.com/video/${item.vid}" target="_blank" rel="noopener noreferrer">完整视频<span aria-hidden="true">↗</span></a>
   </div>
   ${notes.length ? "<h2>内容要点</h2><ol>"+notes.map(n=>"<li>"+esc(n)+"</li>").join("")+"</ol>" : ""}

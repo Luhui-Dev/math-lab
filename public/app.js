@@ -14,6 +14,53 @@ const $ = (s) => document.querySelector(s);
 const input = $("input"),
   grid = $("#grid"),
   nav = $("nav");
+// 抖音跨域播放器没有播放通知或暂停接口。切换时卸载旧实例以停止音视频。
+const touch = matchMedia("(pointer: coarse)").matches;
+let lastPlayer, focusTimer;
+function selectPlayer(frame) {
+  if (lastPlayer === frame) return;
+  if (lastPlayer?.isConnected) {
+    const replacement = lastPlayer.cloneNode(false);
+    lastPlayer.replaceWith(replacement);
+    if (touch) setSelectable(replacement, true);
+  }
+  lastPlayer = frame;
+  if (touch) setSelectable(frame, false);
+}
+
+// 触屏点击跨域视频不一定改变焦点，只有选中的播放器接收触摸。
+function setSelectable(frame, selectable) {
+  frame.tabIndex = selectable ? -1 : 0;
+  frame.parentElement.querySelector(".switch-player").hidden = !selectable;
+}
+function prepareTouchPlayer(frame, number) {
+  const button = document.createElement("button");
+  button.className = "switch-player";
+  button.setAttribute("aria-label", "切换到视频：" + frame.title);
+  button.innerHTML = "<span>切换到此视频</span>";
+  button.onclick = () => {
+    const current = button.parentElement.querySelector("iframe");
+    selectPlayer(current);
+    if (button.matches(":focus-visible")) current.focus();
+  };
+  frame.parentElement.append(button);
+  if (number === 0) selectPlayer(frame);
+  else setSelectable(frame, true);
+}
+
+// 两个 iframe 间直接切换不会再次触发顶层 blur，仅在播放器获得焦点时检查。
+function checkPlayerFocus() {
+  clearTimeout(focusTimer);
+  const frame = document.activeElement;
+  if (document.hidden || !grid.contains(frame) || !frame.matches(".player iframe")) return;
+  selectPlayer(frame);
+  focusTimer = setTimeout(checkPlayerFocus, 80);
+}
+if (!touch) {
+  window.addEventListener("blur", () => setTimeout(checkPlayerFocus, 0));
+  document.addEventListener("visibilitychange", checkPlayerFocus);
+}
+
 const params = new URLSearchParams(location.search);
 input.value = params.get("q") || "";
 let tag = params.get("tag") || "",
@@ -34,12 +81,13 @@ function card(item, number) {
   const frame = el.querySelector(".player iframe");
   frame.title = item.title;
   frame.src = videoUrl(item.vid);
+  if (touch) prepareTouchPlayer(frame, number);
   sizes.observe(frame.parentElement);
   el.querySelector(".video").href = "https://www.douyin.com/video/" + item.vid;
   el.querySelector("em").textContent =
     "Nº " + String(number + 1).padStart(2, "0");
   const experiment = el.querySelector(".experiment");
-  if (["helix", "parabola"].includes(item.art)) {
+  if (item.art) {
     experiment.href = `./experiments/${item.art}.html`;
   } else experiment.remove();
   el.querySelector("time").textContent = item.date.replaceAll("-", " / ");
@@ -96,6 +144,8 @@ function start(items) {
       : "没有匹配的作品，试试其他关键词";
     $("#sort").textContent = oldest ? "最早发布 ↑" : "最新发布 ↓";
     if (found.length) showPlate(found[0].art === "parabola" ? 1 : 0);
+    clearTimeout(focusTimer);
+    lastPlayer = null;
     sizes.disconnect();
     grid.replaceChildren(...found.slice(0, limit).map(card));
     $("#more").hidden = found.length <= limit;

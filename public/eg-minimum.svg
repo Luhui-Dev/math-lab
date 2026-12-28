@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 440" role="img" aria-labelledby="title">
+  <title id="title">圆与斜边 AC 相切于 F，30° 圆周角所对的弦 EG 与半径等长</title>
+  <rect width="1320" height="440" fill="#101f48"/>
+  <g stroke-linejoin="round" fill="none" stroke-width="3">
+    <path stroke="#faf7ef" d="M96 360V82.87L576 360ZM96 340h20v20"/>
+    <circle cx="193.63" cy="258.54" r="103.32" stroke="#66dcca"/>
+    <path stroke="#abc6ff" d="M96 292.36L245.29 169.06 174.1 360"/>
+    <path stroke="#ffce55" stroke-width="6" d="M96 292.36L174.1 360"/>
+    <path stroke="#66dcca" stroke-dasharray="8 7" d="M96 292.36L193.63 258.54 174.1 360M193.63 258.54L245.29 169.06"/>
+    <circle cx="870" cy="220" r="163" stroke="#66dcca"/>
+    <path stroke="#abc6ff" d="M788.5 361.16L870 57 951.5 361.16"/>
+    <path stroke="#ffce55" stroke-width="5" fill="#ffce551c" d="M788.5 361.16L870 220 951.5 361.16Z"/>
+    <path stroke="#abc6ff" d="M852 124.18Q870 130 888 124.18"/>
+  </g>
+  <g fill="#faf7ef" font-family="Georgia,serif" font-size="34" font-style="italic">
+    <text x="63" y="73">A</text><text x="66" y="399">B</text><text x="579" y="399">C</text>
+    <text x="56" y="304">E</text><text x="245" y="152">F</text><text x="163" y="399">G</text>
+    <circle cx="193.63" cy="258.54" r="5"/><text x="153" y="250">O</text>
+    <text x="750" y="384">E</text><text x="860" y="44">F</text><text x="961" y="384">G</text>
+    <text x="857" y="211">O</text>
+    <g font-style="normal">
+      <text x="907" y="117" fill="#abc6ff">30°</text>
+      <text x="870" y="301" text-anchor="middle" fill="#ffce55">60°</text>
+      <text x="1080" y="235" font-size="52" fill="#ffce55">EG = r</text>
+    </g>
+  </g>
+</svg>

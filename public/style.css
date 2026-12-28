@@ -15,7 +15,7 @@ body {
     system-ui,
     sans-serif;
   margin: auto;
-  width: min(1300px, 92%);
+  width: min(1680px, 92%);
 }
 a,
 button,
@@ -177,23 +177,20 @@ nav button[aria-pressed="true"] {
 }
 #grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px 4vw;
-}
-article {
-  display: grid;
-  grid-template-columns: 45% minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 332px), 1fr));
+  gap: 32px 24px;
   align-items: start;
-  gap: 6%;
-  position: relative;
 }
-article:nth-child(even)::before {
-  content: "";
-  position: absolute;
-  left: -2vw;
-  height: 100%;
-  width: 1px;
-  background: var(--rule);
+.catalog { grid-column: 1 / -1; }
+article {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: min(48%, 300px) minmax(0, 1fr);
+  align-items: start;
+  gap: 5%;
+  max-width: 760px;
+  width: 100%;
+  overflow-wrap: anywhere;
 }
 .player {
   width: 100%;
@@ -202,6 +199,21 @@ article:nth-child(even)::before {
   overflow: hidden;
   background: #181818;
   position: relative;
+}
+.switch-player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: rgb(0 0 0 / 15%);
+}
+.switch-player span {
+  display: inline-block;
+  padding: 9px 14px;
+  border-radius: 24px;
+  font-size: 14px;
+  color: white;
+  background: #10182ded;
+  border: 1px solid #ffffff80;
 }
 .player iframe {
   position: absolute;
@@ -229,6 +241,9 @@ h2 {
   letter-spacing: -0.02em;
   margin: 18px 0 10px;
   text-wrap: pretty;
+}
+@media (min-width: 763px) {
+  article h2 { min-height: 3lh; }
 }
 .tags {
   font-size: 13px;
@@ -307,22 +322,18 @@ footer {
 footer a {
   font-size: 14px;
 }
-@media (max-width: 980px) {
-  #grid {
-    grid-template-columns: 1fr;
-  }
-  article {
-    grid-template-columns: min(42%, 300px) 1fr;
-    gap: 5%;
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 28px;
-  }
-  article:nth-child(even)::before {
-    display: none;
-  }
+@container (max-width: 510px) {
+  .meta { gap: 4px; padding-bottom: 8px; flex-wrap: wrap; }
+  em { font-size: 17px; }
+  time { font-size: 11px; }
   h2 {
-    font-size: 28px;
+    font-size: clamp(18px, 5.2cqi, 24px);
+    line-height: 1.38;
+    margin: 12px 0 8px;
   }
+  .tags { font-size: 12px; }
+  .sections { margin-top: 14px; }
+  .experiment, .video, summary { padding: 9px 0; }
 }
 @media (max-width: 740px) {
   header {
@@ -407,9 +418,6 @@ footer a {
     font-size: 20px;
     margin-top: 10px;
   }
-  #grid {
-    gap: 26px;
-  }
 }
 @media (max-width: 540px) {
   article {
@@ -417,6 +425,8 @@ footer a {
     flex-direction: column;
     align-items: stretch;
     gap: 17px;
+    max-width: 400px;
+    justify-self: center;
   }
   .player {
     margin: auto;
