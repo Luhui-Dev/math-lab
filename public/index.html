@@ -9,9 +9,9 @@
       content="按知识点和公式检索数学视频，拖动图形看变化，展开讲义跟着推导。"
     />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=7" />
+    <link rel="stylesheet" href="style.css?v=10" />
     <script type="module" src="analytics.js"></script>
-    <script type="module" src="app.js?v=7"></script>
+    <script type="module" src="app.js?v=10"></script>
   </head>
   <body>
     <header>
@@ -90,21 +90,16 @@
     <template id="card">
       <article>
         <div class="player">
-          <button class="preview">
-            <span class="topic"></span>
-            <img alt="" width="600" height="300" />
-            <span class="play">播放视频</span>
-            <span class="duration"></span>
-          </button>
+          <iframe width="324" height="720" scrolling="no" loading="lazy" allow="fullscreen; picture-in-picture"></iframe>
         </div>
         <div class="info">
           <div class="meta"><em></em><time></time></div>
           <h2></h2>
           <div class="tags"></div>
           <div class="sections">
-            <button class="experiment" data-analytics-event="open_experiment" aria-haspopup="dialog">
-              互动实验<span aria-hidden="true">→</span>
-            </button>
+            <a class="experiment" data-analytics-event="open_experiment" target="_blank" rel="noopener noreferrer">
+              互动实验<span aria-hidden="true">↗</span>
+            </a>
             <details class="notes">
               <summary data-analytics-event="toggle_notes">内容要点</summary>
               <ol></ol>
@@ -116,16 +111,6 @@
         </div>
       </article>
     </template>
-    <dialog aria-labelledby="lab-title">
-      <form method="dialog">
-        <em>互动实验</em>
-        <button aria-label="关闭实验" autofocus>×</button>
-      </form>
-      <h2 id="lab-title"></h2>
-      <div class="diagram"></div>
-      <div class="values"></div>
-      <p></p>
-    </dialog>
     <footer><i>Math Lab</i><a href="#">回到顶部 ↑</a></footer>
   </body>
 </html>

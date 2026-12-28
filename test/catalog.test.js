@@ -33,15 +33,23 @@ test("公式、多个词、标签和日期顺序", () => {
   assert.equal(search(pair, "", "", true)[0].vid, "7722854323952127275");
 });
 
-import { projection } from "../public/figures.js";
-test("投影落在直线上，PQ 垂直于直线，Q 可越过 B", () => {
-  for (let i = 0; i <= 100; i++) {
-    const { x, y, qx, qy } = projection(i / 100);
-    assert.ok(Math.abs(qx + 2 * qy - 300) < 1e-8);
-    assert.ok(Math.abs(2 * (x - qx) - (y - qy)) < 1e-8);
+test("两件作品使用对应的独立互动页，构建保留完整文件", () => {
+  for (const [vid, art, title] of [
+    ["7723076295705251106", "helix", "螺旋线的两个影子"],
+    ["7722854323952127275", "parabola", "动点 P 在哪里"],
+  ]) {
+    assert.equal(list.find(item => item.vid === vid).art, art);
+    const file = `experiments/${art}.html`;
+    const html = readFileSync("dist/" + file, "utf8");
+    assert.ok(html.includes(title));
+    assert.ok(html === readFileSync("public/" + file, "utf8"));
+    const detail = readFileSync(`dist/works/${vid}/index.html`, "utf8");
+    const link = detail.match(/<a class="experiment"[^>]*>/)[0];
+    assert.ok(link.includes(`/experiments/${art}.html"`));
+    assert.ok(link.includes('target="_blank"'));
+    assert.ok(link.includes('rel="noopener noreferrer"'));
+    assert.ok(detail.includes('data-analytics-event="open_experiment"'));
   }
-  assert.equal(projection(6 / 7).qx, 180);
-  assert.ok(projection(1).qx > 180);
 });
 
 test("可按新增折叠区标题和正文检索", () => {

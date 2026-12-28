@@ -1,5 +1,4 @@
 import { enhanceCover } from "./cover.js?v=7";
-import { openLab } from "./lab.js";
 let plate = 0, scene;
 function showPlate(n) {
   plate = n;
@@ -23,36 +22,25 @@ let tag = params.get("tag") || "",
 // 抖音竖屏播放器有固定的内容宽度。窄卡片按比例缩放，避免裁掉播放控件。
 const sizes = new ResizeObserver((entries) => {
   for (const { target, contentRect } of entries) {
-    const scale = Math.min(contentRect.width / 325, contentRect.height / 626);
-    target.querySelector("iframe").style.transform =
+    const frame = target.querySelector("iframe");
+    const scale = Math.min(contentRect.width / frame.width, contentRect.height / frame.height);
+    frame.style.transform =
       "translate(-50%, -50%) scale(" + scale + ")";
   }
 });
 function card(item, number) {
   const el = $("#card").content.firstElementChild.cloneNode(true);
   el.dataset.vid = item.vid;
-  const preview = el.querySelector(".preview");
-  const parabola = item.art === "parabola";
-  preview.classList.toggle("quadratic", parabola);
-  preview.querySelector("img").src = parabola ? "parabola.svg" : "helix.svg";
-  preview.querySelector(".topic").textContent = item.tags.join(" / ");
-  preview.querySelector(".duration").textContent = item.duration ?? "";
-  preview.setAttribute("aria-label", "播放视频：" + item.title);
-  preview.onclick = () => {
-    const frame = document.createElement("iframe");
-    frame.title = item.title;
-    frame.allow = "autoplay; fullscreen; picture-in-picture";
-    frame.src = videoUrl(item.vid, true);
-    preview.replaceWith(frame);
-    sizes.observe(frame.parentElement);
-    frame.focus();
-  };
+  const frame = el.querySelector(".player iframe");
+  frame.title = item.title;
+  frame.src = videoUrl(item.vid);
+  sizes.observe(frame.parentElement);
   el.querySelector(".video").href = "https://www.douyin.com/video/" + item.vid;
   el.querySelector("em").textContent =
     "Nº " + String(number + 1).padStart(2, "0");
   const experiment = el.querySelector(".experiment");
   if (["helix", "parabola"].includes(item.art)) {
-    experiment.onclick = () => openLab(item);
+    experiment.href = `./experiments/${item.art}.html`;
   } else experiment.remove();
   el.querySelector("time").textContent = item.date.replaceAll("-", " / ");
   const link = document.createElement("a");

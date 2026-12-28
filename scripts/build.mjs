@@ -28,7 +28,6 @@ function write(file, text) {
   }
   writeFileSync("dist/" + file, text);
 }
-const dialog = template.match(/<dialog[\s\S]*?<\/dialog>/)[0];
 function head(route, title, description, image, schema) {
   const url = base + route;
   const data = { "@context":"https://schema.org", url, name:title, description,
@@ -51,14 +50,14 @@ function head(route, title, description, image, schema) {
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(data).replaceAll("<","\\u003c")}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=10">
 <script type="module" src="/analytics.js"></script>
-<script type="module" src="/${route === "/" ? "app" : "work"}.js?v=7"></script>
+${route === "/" ? '<script type="module" src="/app.js?v=10"></script>' : ""}
 </head>`;
 }
 const catalog = items.map(item => "<li>" + link(item) + "</li>").join("");
 write("index.html", head("/", "数学实验室｜互动数学实验与视频讲解 · Luhui Dev",
-  "拖动滑块探索正弦、余弦和二次函数动点最值，按知识点或公式检索数学实验、图文要点与视频讲解。", "/wave.webp",
+  "旋转螺旋线观察正弦和余弦的投影，逐步推导二次函数动点最值，按知识点或公式检索数学实验、图文要点与视频讲解。", "/wave.webp",
   { "@type":"CollectionPage", mainEntity:{ "@type":"ItemList",
     itemListElement:items.map((item,i)=>({ "@type":"ListItem",position:i+1,name:item.title,url:base+path(item) })) } })
   + template.slice(template.indexOf("<body>")).replace('<div id="grid"></div>',
@@ -75,20 +74,19 @@ for (const item of items) {
   });
   write(route.slice(1)+"index.html", page + `
 <body>
-<main class="work-page" data-vid="${item.vid}" data-art="${esc(item.art || "")}">
+<main class="work-page" data-vid="${item.vid}">
   <a href="/" data-analytics-event="home">← 数学实验室</a>
   <div class="meta"><em>${item.tags.map(esc).join(" · ")}</em><time>${esc(item.date)}</time></div>
   <h1>${esc(item.title)}</h1>
   <img src="${image}" alt="" width="2172" height="724" style="height:auto">
   <div class="sections">
-    ${["helix","parabola"].includes(item.art) ? '<button class="experiment" data-analytics-event="open_experiment" aria-haspopup="dialog">互动实验<span aria-hidden="true">→</span></button>' : ""}
+    ${["helix","parabola"].includes(item.art) ? `<a class="experiment" href="/experiments/${item.art}.html" data-analytics-event="open_experiment" target="_blank" rel="noopener noreferrer">互动实验<span aria-hidden="true">↗</span></a>` : ""}
     <a class="video" data-analytics-event="watch_douyin" href="https://www.douyin.com/video/${item.vid}" target="_blank" rel="noopener noreferrer">完整视频<span aria-hidden="true">↗</span></a>
   </div>
   ${notes.length ? "<h2>内容要点</h2><ol>"+notes.map(n=>"<li>"+esc(n)+"</li>").join("")+"</ol>" : ""}
   ${(item.sections||[]).map(s=>"<h2>"+esc(s.title)+"</h2>"+s.lines.map(n=>"<p>"+esc(n)+"</p>").join("")).join("")}
   <footer><a href="/">全部作品</a>${items.length>1 ? link(items[(items.indexOf(item)+1)%items.length]) : ""}</footer>
 </main>
-${dialog}
 </body></html>`);
 }
 write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\nSitemap: "+base+"/sitemap.xml\n");
